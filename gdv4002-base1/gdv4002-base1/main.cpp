@@ -1,5 +1,8 @@
 #include "Engine.h"
 
+float anglesPerSecond = glm::radians(45.0f);
+
+float playerVelocity = 2.0f;
 
 // Function prototypes
 
@@ -35,10 +38,10 @@ int main(void) {
 	if (player1Object != nullptr) {
 
 		// update player1 here
+
 		player1Object->position = glm::vec2(-1.0f, 1.0f);
 		player1Object->orientation = glm::radians(-30.0f);
-		player1Object->textureID = loadTexture("Resources\\Textures\\bumblebee.png");
-
+		player1Object->textureID = loadTexture("Resources\\Textures\\player1_ship.png");
 	}
 
 	GameObject2D* player2Object = getObject("player2");
@@ -55,7 +58,7 @@ int main(void) {
 	//
 	// Set callback functions
 	//
-	
+	setUpdateFunction(myUpdate);
 
 	// Enter main loop - this handles update and render calls
 	engineMainLoop();
@@ -66,10 +69,15 @@ int main(void) {
 	// return success :)
 	return 0;
 }
+	      
 
 void myUpdate(GLFWwindow* window, double tDelta) 
 {
-	GameObject2D* player1 = getObject("player1");
-	float player1RotationSpeed = glm::radians(90.0f);
-	player1->orientation += player1RotationSpeed * tDelta;
+	float player1RotaionSpeed = glm::radians(90.0f);
+	
+	GameObject2D* player1 = getObject("player1");		
+
+	player1->orientation = player1->orientation + glm::radians(90) * tDelta;
+
+	//player1->orientation += player1RotaionSpeed* tDelta;
 }
