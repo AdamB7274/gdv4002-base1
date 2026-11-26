@@ -77,7 +77,7 @@ void myUpdate(GLFWwindow* window, double tDelta)
 	
 	GameObject2D* player1 = getObject("player1");		
 
-	player1->orientation = player1->orientation + glm::radians(90) * tDelta;
+	player1->orientation = player1->orientation + glm::radians(90.0) * tDelta;
 
 	//player1->orientation += player1RotaionSpeed* tDelta;
 }
