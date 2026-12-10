@@ -25,6 +25,9 @@
     <Filter Include="imgui\Debug Filters">
       <UniqueIdentifier>{a6eab866-0c8b-49cf-8b49-0118bf99a18d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="MyClasses">
+      <UniqueIdentifier>{871f6703-2123-4121-a05d-ea04cd8038b3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -71,6 +74,12 @@
     </ClCompile>
     <ClCompile Include="..\Libs\imgui\imgui_impl_opengl3.cpp">
       <Filter>imgui\Backend</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>MyClasses</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>MyClasses</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -127,6 +136,12 @@
     </ClInclude>
     <ClInclude Include="Keys.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>MyClasses</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>MyClasses</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

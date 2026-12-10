@@ -1,19 +1,23 @@
 #include "Engine.h"
+#include "player.h"
 #include "Keys.h"
-#include <bitset>
-SECTION 7
+#include "Enemy.h"
+//SECTION 8
+//SECTION 8
+//SECTION 8
+
 float anglesPerSecond = glm::radians(45.0f);
 
 float playerVelocity = 2.0f;
 
 // Function prototypes
 
+void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
+
 float enemyPhase[3] = { 0.0f, 2.0f, 0.0f };
 float enemyPhaseVelocity[3] = { glm::radians(150.0f), glm::radians(110.0f), glm::radians(90.0f) };
 
 void myUpdate(GLFWwindow* window, double tDelta);
-
-void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
 
 // Global Variables
 
@@ -36,19 +40,37 @@ int main(void)
 	// Setup game scene objects here
 	//
 
-	addObject("player", glm::vec2(-1.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), "resources\\Textures\\player1_ship.png");
 
-	addObject("enemy", glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), "resources\\Textures\\alien01.png");
-	addObject("enemy", glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), "resources\\Textures\\alien01.png");
-	addObject("enemy", glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), "resources\\Textures\\alien01.png");
+	// Player
+	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
+
+	Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f);
+
+	addObject("player", mainPlayer);
+
+
+	// Enemies
+
+	GLuint enemyTexture = loadTexture("Resources\\Textures\\alien01.png");
+
+	Enemy* enemy1 = new Enemy(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(45.0f));
+
+	Enemy* enemy2 = new Enemy(glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(90.0f));
+
+	Enemy* enemy3 = new Enemy(glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(60.0f));
+
+	addObject("enemy1", enemy1);
+
+	addObject("enemy2", enemy2);
+
+	addObject("enemy3", enemy3);
 
 	//
 	// Set callback functions
 	//
-
-
-	setUpdateFunction(myUpdate);
 	setKeyboardHandler(myKeyboardHandler);
+
+
 
 	// Enter main loop - this handles update and render calls
 	listGameObjectKeys();
@@ -64,64 +86,7 @@ int main(void)
 	      
 
 
-
-
-
-void myUpdate(GLFWwindow* window, double tDelta)
-{
-	//enemy movement
-
-	GameObjectCollection enemies = getObjectCollection("enemy");
-
-	for (int i = 0; i < enemies.objectCount; i++)
-	{
-		enemies.objectArray[i]->position.y = sinf(enemyPhase[i]);
-
-		enemyPhase[i] += enemyPhaseVelocity[i] * tDelta;
-	}
-
-
-
-
-
-
 	//player movement
-
-	float rotationSpeed = glm::radians(90.0f);
-
-	static float playerSpeed = 1.0f; //distance per second
-
-	GameObject2D* player = getObject("player");
-
-	float directionX = cos(player->orientation);
-
-	float directionY = sin(player->orientation);
-
-	if (keys.test(Key::W) == true)
-	{
-		player->position.x += directionX * (float)tDelta;
-		player->position.y += directionY * (float)tDelta;
-	}
-
-	if (keys.test(Key::S) == true)
-	{
-		player->position.x -= directionX * (float)tDelta;
-		player->position.y -= directionY * (float)tDelta;
-	}
-	
-	if (keys.test(Key::A) == true)
-	{
-		player->orientation += rotationSpeed * (float)tDelta;
-	}
-
-	if (keys.test(Key::D) == true)
-	{
-		player->orientation -= rotationSpeed * (float)tDelta;
-	}
-
-}
-
-
 
 //key inputs
 
