@@ -2,19 +2,22 @@
 #include "player.h"
 #include "Keys.h"
 #include "Enemy.h"
-//SECTION 8
-//SECTION 8
-//SECTION 8
+//SECTION 9
+//SECTION 9
+//SECTION 9
 
-float anglesPerSecond = glm::radians(45.0f);
+glm::vec2 gravity = glm::vec2(0.0f, -0.0f);
 
-float playerVelocity = 2.0f;
+//float anglesPerSecond = glm::radians(45.0f);
+
+//float playerVelocity = 2.0f;
 
 // Function prototypes
 
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
 
 float enemyPhase[3] = { 0.0f, 2.0f, 0.0f };
+
 float enemyPhaseVelocity[3] = { glm::radians(150.0f), glm::radians(110.0f), glm::radians(90.0f) };
 
 void myUpdate(GLFWwindow* window, double tDelta);
@@ -44,7 +47,7 @@ int main(void)
 	// Player
 	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
 
-	Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f);
+	Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f, 2.0f);
 
 	addObject("player", mainPlayer);
 
@@ -84,10 +87,6 @@ int main(void)
 	return 0;
 }
 	      
-
-
-	//player movement
-
 //key inputs
 
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods)
