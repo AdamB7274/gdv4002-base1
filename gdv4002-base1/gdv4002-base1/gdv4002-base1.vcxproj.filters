@@ -81,6 +81,12 @@
     <ClCompile Include="Enemy.cpp">
       <Filter>MyClasses</Filter>
     </ClCompile>
+    <ClCompile Include="Snowflake.cpp">
+      <Filter>MyClasses</Filter>
+    </ClCompile>
+    <ClCompile Include="Emitter.cpp">
+      <Filter>MyClasses</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine.h">
@@ -141,6 +147,12 @@
       <Filter>MyClasses</Filter>
     </ClInclude>
     <ClInclude Include="Enemy.h">
+      <Filter>MyClasses</Filter>
+    </ClInclude>
+    <ClInclude Include="Snowflake.h">
+      <Filter>MyClasses</Filter>
+    </ClInclude>
+    <ClInclude Include="Emitter.h">
       <Filter>MyClasses</Filter>
     </ClInclude>
   </ItemGroup>

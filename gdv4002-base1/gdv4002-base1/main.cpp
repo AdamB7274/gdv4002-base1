@@ -2,15 +2,10 @@
 #include "player.h"
 #include "Keys.h"
 #include "Enemy.h"
+#include "Emitter.h"
 //SECTION 9
 //SECTION 9
 //SECTION 9
-
-glm::vec2 gravity = glm::vec2(0.0f, -0.0f);
-
-//float anglesPerSecond = glm::radians(45.0f);
-
-//float playerVelocity = 2.0f;
 
 // Function prototypes
 
@@ -22,11 +17,26 @@ float enemyPhaseVelocity[3] = { glm::radians(150.0f), glm::radians(110.0f), glm:
 
 void myUpdate(GLFWwindow* window, double tDelta);
 
+//void deleteSnowflakes(GLFWwindow* window, double tDelta)
+//{
+//		GameObjectCollection snowflakes = getObjectCollection("snowflake");
+//
+//		for (int i = 0; i < snowflakes.objectCount; i++) {
+//
+//			if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f)) {
+//
+//				deleteObject(snowflakes.objectArray[i]);
+//			}
+//		}
+//}
+
 // Global Variables
+
+glm::vec2 gravity = glm::vec2(0.0f, -0.005f);
 
 std::bitset<5> keys{ 0x0 };
 
-int main(void) 
+int main(void)
 {
 
 	// Initialise the engine (create window, setup OpenGL backend)
@@ -43,6 +53,12 @@ int main(void)
 	// Setup game scene objects here
 	//
 
+	Emitter* emitter = new Emitter(
+		glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f),
+		glm::vec2(getViewplaneWidth() / 2.0f, 0.0f),
+		0.05f);
+
+	addObject("emitter", emitter);
 
 	// Player
 	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
@@ -73,11 +89,10 @@ int main(void)
 	//
 	setKeyboardHandler(myKeyboardHandler);
 
-
-
 	// Enter main loop - this handles update and render calls
 	listGameObjectKeys();
 	listObjectCounts();
+	//setUpdateFunction(deleteSnowflakes, false);
 	engineMainLoop();
 
 	// When we quit (close window for example), clean up engine resources

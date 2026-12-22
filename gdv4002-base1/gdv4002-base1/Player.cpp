@@ -58,7 +58,7 @@ void Player::update(double tDelta)
 
 
 	//gravity
-	F += gravity;
+	//F += gravity;
 
 	//impulse forces
 	//v
@@ -91,15 +91,3 @@ void Player::update(double tDelta)
 	//position
 	position = position + (velocity * (float)tDelta);
 }
-
-//	if (keys.test(Key::W) == true)
-//	{
-//		player->position.x += directionX * (float)tDelta;
-//		player->position.y += directionY * (float)tDelta;
-//	}
-//
-//	if (keys.test(Key::S) == true)
-//	{
-//		player->position.x -= directionX * (float)tDelta;
-//		player->position.y -= directionY * (float)tDelta;
-//	}
