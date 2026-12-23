@@ -1,6 +1,6 @@
 #pragma once
 
-#include "GamEObject2D.h"
+#include "GameObject2D.h"
 #include <random>
 
 class Emitter : public GameObject2D

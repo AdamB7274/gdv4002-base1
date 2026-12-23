@@ -15,6 +15,7 @@ Snowflake::Snowflake(glm::vec2 initPosition, float initOrientation, glm::vec2 in
 void Snowflake::update(double tDelta)
 {
 	//movement
+	
 	//sum forces
 	glm::vec2 F = gravity;
 

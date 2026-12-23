@@ -4,10 +4,10 @@
 
 using namespace std;
 
-Emitter::Emitter(glm::vec2 initPosition, glm::vec2 initSize, float
+Emitter::Emitter(glm::vec2 initPosition, glm::vec2 initSize, float 
 	emitTimeInterval) : GameObject2D(initPosition, 0.0f, initSize, 0)
 {
-	this->emitTimeInterval;
+	this->emitTimeInterval = emitTimeInterval;
 	emitCounter = emitTimeInterval;
 
 	particleNumber = 0;
@@ -15,8 +15,7 @@ Emitter::Emitter(glm::vec2 initPosition, glm::vec2 initSize, float
 	for (int i = 0; i < 8; i++)
 	{
 
-		string path = "Resources\\Textures\\Snow\\snowflake" +
-			to_string(i + 1) + string(".png");
+		string path = "Resources\\Textures\\Snow\\snowflake" + to_string(i + 1) + string(".png");
 		snowflakes[i] = loadTexture(path.c_str());
 
 		if (snowflakes[i] > 0)

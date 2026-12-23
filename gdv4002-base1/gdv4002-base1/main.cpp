@@ -3,9 +3,9 @@
 #include "Keys.h"
 #include "Enemy.h"
 #include "Emitter.h"
-//SECTION 9
-//SECTION 9
-//SECTION 9
+//SECTION 11
+//SECTION 11
+//SECTION 11
 
 // Function prototypes
 
@@ -17,18 +17,18 @@ float enemyPhaseVelocity[3] = { glm::radians(150.0f), glm::radians(110.0f), glm:
 
 void myUpdate(GLFWwindow* window, double tDelta);
 
-//void deleteSnowflakes(GLFWwindow* window, double tDelta)
-//{
-//		GameObjectCollection snowflakes = getObjectCollection("snowflake");
-//
-//		for (int i = 0; i < snowflakes.objectCount; i++) {
-//
-//			if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f)) {
-//
-//				deleteObject(snowflakes.objectArray[i]);
-//			}
-//		}
-//}
+void deleteSnowflakes(GLFWwindow* window, double tDelta)
+{
+		GameObjectCollection snowflakes = getObjectCollection("snowflake");
+
+		for (int i = 0; i < snowflakes.objectCount; i++) {
+
+			if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f)) {
+
+				deleteObject(snowflakes.objectArray[i]);
+			}
+		}
+}
 
 // Global Variables
 
@@ -41,6 +41,9 @@ int main(void)
 
 	// Initialise the engine (create window, setup OpenGL backend)
 	int initResult = engineInit("GDV4002 - Applied Maths for Games", 1024, 1024);
+
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 	// If the engine initialisation failed report error and exit
 	if (initResult != 0) {
@@ -59,6 +62,7 @@ int main(void)
 		0.05f);
 
 	addObject("emitter", emitter);
+
 
 	// Player
 	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
@@ -92,7 +96,7 @@ int main(void)
 	// Enter main loop - this handles update and render calls
 	listGameObjectKeys();
 	listObjectCounts();
-	//setUpdateFunction(deleteSnowflakes, false);
+	setUpdateFunction(deleteSnowflakes, false);
 	engineMainLoop();
 
 	// When we quit (close window for example), clean up engine resources
