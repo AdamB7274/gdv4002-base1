@@ -15,7 +15,7 @@ Enemy::Enemy(
 void Enemy::update(double tDelta)
 {
 	// Set position based on phase Angle
-	position.y = sinf(phaseAngle);
+	position.y = (phaseAngle);
 
 
 	// Update phaseAngle based on velocity * time elapsed

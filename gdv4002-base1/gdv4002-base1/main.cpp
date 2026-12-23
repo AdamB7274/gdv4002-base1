@@ -42,15 +42,22 @@ int main(void)
 	// Initialise the engine (create window, setup OpenGL backend)
 	int initResult = engineInit("GDV4002 - Applied Maths for Games", 1024, 1024);
 
-	glEnable(GL_BLEND);
-	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
 	// If the engine initialisation failed report error and exit
 	if (initResult != 0) {
 
 		fprintf(stderr, "Cannot setup game window!!!\n");
 		return initResult; // exit if setup failed
 	}
+
+	//
+	// rendering properties
+	//
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glDepthFunc(GL_ALWAYS);
+
+	
+
 
 	//
 	// Setup game scene objects here
@@ -74,7 +81,7 @@ int main(void)
 
 	// Enemies
 
-	GLuint enemyTexture = loadTexture("Resources\\Textures\\alien01.png");
+	GLuint enemyTexture = loadTexture("Resources\\Textures\\astroid.png");
 
 	Enemy* enemy1 = new Enemy(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(45.0f));
 
