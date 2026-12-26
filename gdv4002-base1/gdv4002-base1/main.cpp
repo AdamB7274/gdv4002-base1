@@ -3,17 +3,10 @@
 #include "Keys.h"
 #include "Enemy.h"
 #include "Emitter.h"
-//SECTION 11
-//SECTION 11
-//SECTION 11
 
 // Function prototypes
 
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
-
-float enemyPhase[3] = { 0.0f, 2.0f, 0.0f };
-
-float enemyPhaseVelocity[3] = { glm::radians(150.0f), glm::radians(110.0f), glm::radians(90.0f) };
 
 void myUpdate(GLFWwindow* window, double tDelta);
 
@@ -32,7 +25,7 @@ void deleteSnowflakes(GLFWwindow* window, double tDelta)
 
 // Global Variables
 
-glm::vec2 gravity = glm::vec2(0.0f, -0.005f);
+glm::vec2 gravity = glm::vec2(0.0f, -0.0f);
 
 std::bitset<5> keys{ 0x0 };
 
@@ -63,10 +56,7 @@ int main(void)
 	// Setup game scene objects here
 	//
 
-	Emitter* emitter = new Emitter(
-		glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f),
-		glm::vec2(getViewplaneWidth() / 2.0f, 0.0f),
-		0.05f);
+	Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneWidth() / 2.0f, 0.0f), 0.05f);
 
 	addObject("emitter", emitter);
 
@@ -74,7 +64,7 @@ int main(void)
 	// Player
 	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
 
-	Player* mainPlayer = new Player(glm::vec2(-1.5f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f, 2.0f);
+	Player* mainPlayer = new Player(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f, 2.0f);
 
 	addObject("player", mainPlayer);
 
@@ -83,17 +73,29 @@ int main(void)
 
 	GLuint enemyTexture = loadTexture("Resources\\Textures\\astroid.png");
 
-	Enemy* enemy1 = new Enemy(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(45.0f));
+	Enemy* enemy1 = new Enemy(glm::vec2(0.0f, 2.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(0.0f), 1.0f);
 
-	Enemy* enemy2 = new Enemy(glm::vec2(1.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(90.0f));
+	Enemy* enemy2 = new Enemy(glm::vec2(-2.0f, 2.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(90.0f), 1.0f);
 
-	Enemy* enemy3 = new Enemy(glm::vec2(2.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(60.0f));
+	Enemy* enemy3 = new Enemy(glm::vec2(2.0f, 2.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(0.0f), 1.0f);
+
+	Enemy* enemy4 = new Enemy(glm::vec2(0.0f, -2.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(0.0f), 1.0f);
+
+	Enemy* enemy5 = new Enemy(glm::vec2(-2.0f, -2.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(0.0f), 1.0f);
+
+	Enemy* enemy6 = new Enemy(glm::vec2(2.0f, -2.0f), 0.0f, glm::vec2(0.5f, 0.5f), enemyTexture, 0.0f, glm::radians(0.0f), 1.0f);
 
 	addObject("enemy1", enemy1);
 
 	addObject("enemy2", enemy2);
 
 	addObject("enemy3", enemy3);
+
+	addObject("enemy4", enemy4);
+
+	addObject("enemy5", enemy5);
+
+	addObject("enemy6", enemy6);
 
 	//
 	// Set callback functions

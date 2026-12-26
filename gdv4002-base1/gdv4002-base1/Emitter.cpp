@@ -56,8 +56,7 @@ void Emitter::update(double tDelta)
 		float rotationSpeed = glm::radians(normDist(gen) * 45.0f);
 		int spriteIndex = spriteDist(gen);
 
-		Snowflake* s1 = new Snowflake(glm::vec2(x, y), 0.0f, glm::vec2(scale,
-			scale), snowflakes[spriteIndex], mass, rotationSpeed);
+		Snowflake* s1 = new Snowflake(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], mass, rotationSpeed);
 
 		string key = string("snowflake");
 

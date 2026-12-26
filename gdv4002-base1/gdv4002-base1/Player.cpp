@@ -60,26 +60,26 @@ void Player::update(double tDelta)
 	//gravity
 	//F += gravity;
 
-	//impulse forces
-	//v
+	//impulse forces / game borders
+	//south
 	if (position.y < -getViewplaneHeight() / 2.0f)
 	{
-		F += glm::vec2(0.0f, 5.0f);
+		position.y = getViewplaneHeight() / 2.0f - 0.01;
 	}
-	//^
+	//north
 	if (position.y > getViewplaneHeight() / 2.0f)
 	{
-		F += glm::vec2(0.0f, -5.0f);
+		position.y = -getViewplaneHeight() / 2.0f - 0.01;
 	}
-	//<
+	//west
 	if (position.x < -getViewplaneWidth() / 2.0f)
 	{
-		F += glm::vec2(5.0f, 0.0f);
+		position.x = getViewplaneWidth() / 2.0f - 0.01;
 	}
-	//>
+	//east
 	if (position.x > getViewplaneWidth() / 2.0f)
 	{
-		F += glm::vec2(-5.0f, 0.0f);
+		position.x = -getViewplaneWidth() / 2.0f - 0.01;
 	}
 
 	//acceleration
