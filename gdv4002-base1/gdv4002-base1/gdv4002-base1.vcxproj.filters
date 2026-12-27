@@ -81,7 +81,7 @@
     <ClCompile Include="Enemy.cpp">
       <Filter>MyClasses</Filter>
     </ClCompile>
-    <ClCompile Include="Snowflake.cpp">
+    <ClCompile Include="Bullet.cpp">
       <Filter>MyClasses</Filter>
     </ClCompile>
     <ClCompile Include="Emitter.cpp">
@@ -149,7 +149,7 @@
     <ClInclude Include="Enemy.h">
       <Filter>MyClasses</Filter>
     </ClInclude>
-    <ClInclude Include="Snowflake.h">
+    <ClInclude Include="Bullet.h">
       <Filter>MyClasses</Filter>
     </ClInclude>
     <ClInclude Include="Emitter.h">

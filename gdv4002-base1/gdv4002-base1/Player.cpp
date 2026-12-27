@@ -2,6 +2,7 @@
 #include "Keys.h"
 #include <bitset>
 #include "Engine.h"
+#include "Bullet.h"
 
 extern std::bitset<5> keys;
 
@@ -17,6 +18,10 @@ initOrientaion, initSize, initTextureID)
 
 void Player::update(double tDelta)
 {
+	GLuint bulletTexture = loadTexture("Resources\\Textures\\bullet.png");
+
+	
+	float bulletDelay = 1.0f;
 
 	float rotationSpeed = glm::radians(90.0f);
 
@@ -55,12 +60,17 @@ void Player::update(double tDelta)
 		player->orientation -= rotationSpeed * (float)tDelta;
 	}
 
+	if (keys.test(Key::SPACE) == true)
+	{
 
+		Bullet* bullet = new Bullet(glm::vec2(position.x, position.y), orientation, glm::vec2(0.5f, 0.5f), bulletTexture, 1.0f, 1.0f);
 
-	//gravity
-	//F += gravity;
+	    addObject("Bullet", bullet);
 
+	}
+    
 	//impulse forces / game borders
+	 
 	//south
 	if (position.y < -getViewplaneHeight() / 2.0f)
 	{

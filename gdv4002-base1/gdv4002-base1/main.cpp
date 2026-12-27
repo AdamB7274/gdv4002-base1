@@ -3,6 +3,7 @@
 #include "Keys.h"
 #include "Enemy.h"
 #include "Emitter.h"
+#include "Bullet.h"
 
 // Function prototypes
 
@@ -10,17 +11,52 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 
 void myUpdate(GLFWwindow* window, double tDelta);
 
-void deleteSnowflakes(GLFWwindow* window, double tDelta)
+void deleteBullets(GLFWwindow* window, double tDelta)
 {
-		GameObjectCollection snowflakes = getObjectCollection("snowflake");
 
-		for (int i = 0; i < snowflakes.objectCount; i++) {
+	GameObjectCollection bullets = getObjectCollection("bullet");
 
-			if (snowflakes.objectArray[i]->position.y < -(getViewplaneHeight() / 2.0f)) {
-
-				deleteObject(snowflakes.objectArray[i]);
-			}
+	for (int i = 0; i < bullets.objectCount; i++)
+	{
+		if (bullets.objectArray[i] == nullptr)
+		{
+			continue;
 		}
+		if (bullets.objectArray[i]->position.y < -getViewplaneHeight() / 2.0f &&
+			bullets.objectArray[i]->position.y > getViewplaneHeight() / 2.0f &&
+			bullets.objectArray[i]->position.x < -getViewplaneHeight() / 2.0f &&
+			bullets.objectArray[i]->position.x > getViewplaneHeight() / 2.0f)
+		{
+			deleteObject(bullets.objectArray[i]);
+			getObject("bullet")->position.y = 0.0f;
+		}
+	}
+	 
+	
+	////south
+	//if (getObject("bullet")->position.y < -getViewplaneHeight() / 2.0f)
+	//{
+	//	deleteObject("bullet");
+	//	getObject("bullet")->position.y = 0.0f;
+	//}
+	////north
+	//if (getObject("bullet")->position.y > getViewplaneHeight() / 2.0f)
+	//{
+	//	deleteObject("bullet");
+	//	getObject("bullet")->position.y = 0.0f;
+	//}
+	////west
+	//if (getObject("bullet")->position.x < -getViewplaneHeight() / 2.0f)
+	//{
+	//	deleteObject("bullet");
+	//	getObject("bullet")->position.x = 0.0f;
+	//}
+	////east
+	//if (getObject("bullet")->position.x > getViewplaneHeight() / 2.0f)
+	//{
+	//	deleteObject("bullet");
+	//	getObject("bullet")->position.x = 0.0f;
+	//}
 }
 
 // Global Variables
@@ -56,9 +92,9 @@ int main(void)
 	// Setup game scene objects here
 	//
 
-	Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneWidth() / 2.0f, 0.0f), 0.05f);
+	//Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneWidth() / 2.0f, 0.0f), 0.05f);
 
-	addObject("emitter", emitter);
+	//addObject("emitter", emitter);
 
 
 	// Player
@@ -68,7 +104,7 @@ int main(void)
 
 	addObject("player", mainPlayer);
 
-
+	
 	// Enemies
 
 	GLuint enemyTexture = loadTexture("Resources\\Textures\\astroid.png");
@@ -105,7 +141,7 @@ int main(void)
 	// Enter main loop - this handles update and render calls
 	listGameObjectKeys();
 	listObjectCounts();
-	setUpdateFunction(deleteSnowflakes, false);
+	setUpdateFunction(deleteBullets, false);
 	engineMainLoop();
 
 	// When we quit (close window for example), clean up engine resources
@@ -134,6 +170,10 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 			glfwSetWindowShouldClose(window, true);
 			break;
 
+		case GLFW_KEY_SPACE:
+			keys[Key::SPACE] = true;
+			break;
+
 		case GLFW_KEY_W:
 			keys[Key::W] = true;
 			break;
@@ -158,6 +198,10 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 		switch (key)
 		{
 			//key release events here
+
+		case GLFW_KEY_SPACE:
+			keys[Key::SPACE] = false;
+			break;
 
 		case GLFW_KEY_W:
 			keys[Key::W] = false;

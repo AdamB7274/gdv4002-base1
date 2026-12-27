@@ -28,8 +28,6 @@ void Enemy::update(double tDelta)
 	
 	float rotationSpeed = glm::radians(0.7f);
 
-	float movement = 0;
-
 	GameObject2D* Enemy = getObject("Enemy");
 
 	orientation += rotationSpeed;
