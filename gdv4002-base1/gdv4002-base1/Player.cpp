@@ -16,6 +16,8 @@ initOrientaion, initSize, initTextureID)
 	velocity = glm::vec2(0.0f, 0.0f);
 }
 
+float Counter = 0;
+
 void Player::update(double tDelta)
 {
 	GLuint bulletTexture = loadTexture("Resources\\Textures\\bullet.png");
@@ -60,13 +62,18 @@ void Player::update(double tDelta)
 		player->orientation -= rotationSpeed * (float)tDelta;
 	}
 
+		Counter += (float)tDelta;
+
 	if (keys.test(Key::SPACE) == true)
 	{
 
-		Bullet* bullet = new Bullet(glm::vec2(position.x, position.y), orientation, glm::vec2(0.5f, 0.5f), bulletTexture, 1.0f, 1.0f);
+		while (Counter >= 0.4)
+		{
+			Bullet* bullet = new Bullet(glm::vec2(position.x, position.y), orientation, glm::vec2(0.5f, 0.5f), bulletTexture, 1.0f, 1.0f);
 
-	    addObject("Bullet", bullet);
-
+			Counter -= 0.4f;
+			addObject("Bullet", bullet);
+		}
 	}
     
 	//impulse forces / game borders

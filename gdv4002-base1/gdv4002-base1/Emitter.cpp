@@ -1,6 +1,6 @@
 //#include "Emitter.h"
 //#include "Engine.h"
-//#include "Snowflake.h"
+//#include "Bullet.h"
 //
 //using namespace std;
 //
@@ -24,15 +24,7 @@
 //			cout << "failed to load texture " << path << endl;
 //	}
 //
-//	random_device rd;
 //
-//	gen = mt19937(rd());
-//
-//
-//	spriteDist = uniform_int_distribution<int>(0, 7);
-//	normDist = uniform_real_distribution<float>(-1.0f, 1.0f);
-//	massDist = uniform_real_distribution<float>(0.005f, 0.08f);
-//	scaleDist = uniform_real_distribution<float>(0.1f, 0.5f);
 //}
 //
 //void Emitter::render() 
@@ -47,14 +39,6 @@
 //	while (emitCounter >= emitTimeInterval)
 //	{
 //		emitCounter -= emitTimeInterval;
-//		
-//		//create new particle
-//		float x = position.x + normDist(gen) * size.x;
-//		float y = position.y + normDist(gen) * size.y;
-//		float scale = scaleDist(gen);
-//		float mass = massDist(gen);
-//		float rotationSpeed = glm::radians(normDist(gen) * 45.0f);
-//		int spriteIndex = spriteDist(gen);
 //
 //		Snowflake* s1 = new Snowflake(glm::vec2(x, y), 0.0f, glm::vec2(scale, scale), snowflakes[spriteIndex], mass, rotationSpeed);
 //
@@ -70,4 +54,4 @@
 //		addObject(key.c_str(), s1);
 //	}
 //}
-//
+

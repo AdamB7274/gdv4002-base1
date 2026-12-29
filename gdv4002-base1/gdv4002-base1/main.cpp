@@ -31,32 +31,6 @@ void deleteBullets(GLFWwindow* window, double tDelta)
 			getObject("bullet")->position.y = 0.0f;
 		}
 	}
-	 
-	
-	////south
-	//if (getObject("bullet")->position.y < -getViewplaneHeight() / 2.0f)
-	//{
-	//	deleteObject("bullet");
-	//	getObject("bullet")->position.y = 0.0f;
-	//}
-	////north
-	//if (getObject("bullet")->position.y > getViewplaneHeight() / 2.0f)
-	//{
-	//	deleteObject("bullet");
-	//	getObject("bullet")->position.y = 0.0f;
-	//}
-	////west
-	//if (getObject("bullet")->position.x < -getViewplaneHeight() / 2.0f)
-	//{
-	//	deleteObject("bullet");
-	//	getObject("bullet")->position.x = 0.0f;
-	//}
-	////east
-	//if (getObject("bullet")->position.x > getViewplaneHeight() / 2.0f)
-	//{
-	//	deleteObject("bullet");
-	//	getObject("bullet")->position.x = 0.0f;
-	//}
 }
 
 // Global Variables
@@ -98,7 +72,7 @@ int main(void)
 
 
 	// Player
-	GLuint playerTexture = loadTexture("Resources\\Textures\\player1_ship.png");
+	GLuint playerTexture = loadTexture("Resources\\Textures\\player_ship.png");
 
 	Player* mainPlayer = new Player(glm::vec2(0.0f, 0.0f), 0.0f, glm::vec2(0.5f, 0.5f), playerTexture, 1.0f, 2.0f);
 

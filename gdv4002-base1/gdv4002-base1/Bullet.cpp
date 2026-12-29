@@ -6,6 +6,7 @@ extern glm::vec2 gravity;
 Bullet::Bullet(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTexture, float mass, float thrust)
 	: GameObject2D(initPosition, initOrientation, initSize, initTexture)
 {
+
 	float directionX = cos(orientation);
 
 	float directionY = sin(orientation);
