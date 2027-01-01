@@ -11,31 +11,43 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 
 void myUpdate(GLFWwindow* window, double tDelta);
 
-void deleteBullets(GLFWwindow* window, double tDelta)
+void deleteBullets(GLFWwindow* window, double tDelta) 
 {
 
-	GameObjectCollection bullets = getObjectCollection("bullet");
+	GameObjectCollection bullets = getObjectCollection("Bullet");
 
-	for (int i = 0; i < bullets.objectCount; i++)
+	for (int i = 0; i < bullets.objectCount; i++) 
 	{
 		if (bullets.objectArray[i] == nullptr)
 		{
 			continue;
 		}
-		if (bullets.objectArray[i]->position.y < -getViewplaneHeight() / 2.0f &&
-			bullets.objectArray[i]->position.y > getViewplaneHeight() / 2.0f &&
-			bullets.objectArray[i]->position.x < -getViewplaneHeight() / 2.0f &&
-			bullets.objectArray[i]->position.x > getViewplaneHeight() / 2.0f)
+		//south
+		if (bullets.objectArray[i]->position.y < -getViewplaneHeight() / 2.0f) 
 		{
 			deleteObject(bullets.objectArray[i]);
-			getObject("bullet")->position.y = 0.0f;
+		}
+		//north
+		if (bullets.objectArray[i]->position.y > getViewplaneHeight() / 2.0f)
+		{
+			deleteObject(bullets.objectArray[i]);
+		}
+		//west
+		if (bullets.objectArray[i]->position.x < -getViewplaneHeight() / 2.0f)
+		{
+			deleteObject(bullets.objectArray[i]);
+		}
+		//east
+		if (bullets.objectArray[i]->position.x > getViewplaneHeight() / 2.0f)
+		{
+			deleteObject(bullets.objectArray[i]);
 		}
 	}
 }
 
 // Global Variables
-
-glm::vec2 gravity = glm::vec2(0.0f, -0.0f);
+       
+glm::vec2 gravity = glm::vec2(0.0f, -0.005f);
 
 std::bitset<5> keys{ 0x0 };
 
@@ -69,7 +81,6 @@ int main(void)
 	//Emitter* emitter = new Emitter(glm::vec2(0.0f, getViewplaneHeight() / 2.0f * 1.2f), glm::vec2(getViewplaneWidth() / 2.0f, 0.0f), 0.05f);
 
 	//addObject("emitter", emitter);
-
 
 	// Player
 	GLuint playerTexture = loadTexture("Resources\\Textures\\player_ship.png");

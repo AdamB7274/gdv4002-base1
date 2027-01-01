@@ -3,7 +3,7 @@
 
 extern glm::vec2 gravity;
 
-Bullet::Bullet(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTexture, float mass, float thrust)
+Bullet::Bullet(glm::vec2 initPosition, float initOrientation, glm::vec2 initSize, GLuint initTexture, float mass)
 	: GameObject2D(initPosition, initOrientation, initSize, initTexture)
 {
 
@@ -31,7 +31,4 @@ void Bullet::update(double tDelta)
 
 	//position
 	position = position + velocity * (float)tDelta;
-
-	
-
 }

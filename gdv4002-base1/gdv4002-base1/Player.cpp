@@ -67,11 +67,11 @@ void Player::update(double tDelta)
 	if (keys.test(Key::SPACE) == true)
 	{
 
-		while (Counter >= 0.4)
+		while (Counter >= 0.5)
 		{
-			Bullet* bullet = new Bullet(glm::vec2(position.x, position.y), orientation, glm::vec2(0.5f, 0.5f), bulletTexture, 1.0f, 1.0f);
+			Bullet* bullet = new Bullet(glm::vec2(position.x, position.y), orientation, glm::vec2(0.5f, 0.5f), bulletTexture, 1.0f);
 
-			Counter -= 0.4f;
+			Counter -= 0.5f;
 			addObject("Bullet", bullet);
 		}
 	}
